@@ -1,0 +1,41 @@
+Lab #3 - CSRF where token validation depends on token being present
+
+vulnerable parameter - email change functionality
+
+goal - use CSRF Attack to change the email address
+
+credentials = wiener:peter
+
+Analysis:
+
+In order for a CSRF attack to be possible
+- A relevant action - email change functionality
+- Cookie based session handling - using a session cookie
+- no unpredictable request parameters - satisfies
+
+Testing:
+1- we are just removing the csrf token and attack works 
+
+-> maybe api endpoint has some vulnerable code like below causing this vulnerability
+
+app.post("/email/change", (req, res) => {
+
+    const { email, csrfToken } = req.body;
+
+    // Validate token only if it exists
+    if (csrfToken) {
+
+        if (csrfToken !== req.session.csrfToken) {
+            return res.status(403).send("Invalid CSRF token");
+        }
+
+    }
+
+    // Change email
+    req.session.email = email;
+
+    res.send("Email changed successfully");
+});
+
+-> it is saying, if there is a token validate it if not skip the validation
+and change the email

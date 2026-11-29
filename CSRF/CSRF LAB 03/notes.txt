@@ -11,7 +11,7 @@ Analysis:
 In order for a CSRF attack to be possible
 - A relevant action - email change functionality
 - Cookie based session handling - using a session cookie
-- no unpredictable request parameters - satisfies
+- no unpredictable request parameters - 
 
 Testing:
 1- we are just removing the csrf token and attack works 

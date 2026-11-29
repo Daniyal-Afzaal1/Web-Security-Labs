@@ -31,3 +31,8 @@ In order to exploit this vulnerability, we need to perform 2 things:
 (HTTP Header Injection or CRLF injection) - satisfied
 
 2. Send a CSRF attack to the victim with a known csrf token
+
+NOTE:
+When sending in browser we add the cookie attribute SameSite=None
+as browser has a security feature which says that we cant send the
+cross origin requests so we add this property after the cookie parameter.

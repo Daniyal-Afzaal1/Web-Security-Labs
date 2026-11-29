@@ -1,0 +1,33 @@
+Lab #5 - CSRF where token is tied to non-session cookie
+vulnerable parameter = email change functionality
+
+goal = use a csrf attack to change the email address
+
+credentials = 
+- wiener:peter
+- carlos:montoya
+
+In order for a CSRF attack to be possible
+- A relevant action - email change functionality
+- Cookie based session handling - using a session cookie
+- no unpredictable request parameters - 
+
+Testing CSRF Tokens:
+1. Remove the CSRF token and see if application accepts request.
+2. Change the method from POST to GET.
+3. See if csrf token is tied to user session.
+
+Testing CSRF Tokens and CSRF cookies:
+1. Check if the CSRF token is tied to the CSRF cookie
+- Submit an invalid CSRF token
+- Submit a valid CSRF token from another user
+2. Submit a valid CSRF token and Cookie from another user
+
+csrf token = vXmmTMT4TAO4bgIOXr7EzUMwhrcFPbhu
+crsfKey cookie = 5D3zKAaq8CeZyg8RPNpsOsklBCPCiFCV
+
+In order to exploit this vulnerability, we need to perform 2 things:
+1. Inject a csrfKey cookie in the user's session 
+(HTTP Header Injection or CRLF injection) - satisfied
+
+2. Send a CSRF attack to the victim with a known csrf token

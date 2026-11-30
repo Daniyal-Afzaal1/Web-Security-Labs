@@ -1,4 +1,4 @@
-Lab #5 - CSRF where token is duplicated in cookie
+Lab #6 - CSRF where token is duplicated in cookie
 
 vulnerable parameter = email change functionality
 - it uses insecure double submit CSRF prevention technique

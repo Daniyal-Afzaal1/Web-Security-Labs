@@ -1,0 +1,33 @@
+Lab #7 - SameSite Lax bypass via method override
+
+vulnerable parameter = email change functionality
+
+goal = use a csrf attack to change the email address
+
+credentials = wiener:peter
+
+In order for a CSRF attack to be possible
+- A relevant action - email change functionality
+- Cookie based session handling - using a session cookie
+- no unpredictable request parameters - 
+
+Testing CSRF Tokens:
+1. Remove the CSRF token and see if application accepts request.
+2. Change the method from POST to GET.
+3. See if csrf token is tied to user session.
+
+Testing CSRF Tokens and CSRF cookies:
+1. Check if the CSRF token is tied to the CSRF cookie
+- Submit an invalid CSRF token
+- Submit a valid CSRF token from another user
+2. Submit a valid CSRF token and Cookie from another user
+
+csrf token = vXmmTMT4TAO4bgIOXr7EzUMwhrcFPbhu
+crsfKey cookie = 5D3zKAaq8CeZyg8RPNpsOsklBCPCiFCV
+
+- relevant for this lab (below): 
+                        
+In order to exploit this vulnerability, we need to perform:
+- use the method overriding or spoofing techinque to change the
+method through the _method parameter in the input tag but using GET
+method in form tag

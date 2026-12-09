@@ -1,0 +1,24 @@
+Lab 10 - CSRF with broken Referer validation
+
+vulnerable parameter - CSRF
+
+goal - use a CSRF attack to change the victim's email address
+
+credentials - wiener:peter
+
+in order to make CSRF attack possible:
+- a relevant action - email change functionality
+- session based handling - satisfied
+- no unpredictable parameters - satisfied
+
+Testing:
+1. Remove the Referer header
+2. check which portion of the referrer header is the application
+validating
+- here host was 0ab2008203d890798022031d00e40017.web-security-academy.net
+- we added host in query parameter but used our own domain
+like this:
+Referer: https://hacked-domain.com?0ab2008203d890798022031d00e40017.web-security-academy.net
+
+vulnerability is that it is just checking the referrer does including any substring
+that include the host name in it.

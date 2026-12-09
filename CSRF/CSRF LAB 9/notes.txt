@@ -1,0 +1,15 @@
+Lab 9 - CSRF where Referer validation depends on header being present
+
+vulnerable parameter - email change functionality
+
+goal - to attempt a CSRF attack to change the email
+
+credentials -  wiener:peter
+
+in order to make a CSRF attack happen:
+- a relevant action - email change functionality
+- cookie based session handling - satisfied
+- no unpredictable parameters - satisfied
+
+Testing:
+- remove the Referer header from the request and see if gets success - satisfies
